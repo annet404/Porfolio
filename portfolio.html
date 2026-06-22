@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ana Cáceres — Dev Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#08080e;--surface:#0f0f18;--card:#13131e;--border:#22223a;
+  --accent:#7c6cfa;--accent2:#fa6c9f;--accent3:#6cfacc;
+  --text:#eaeaf5;--muted:#6868a0;--fh:'Syne',sans-serif;--fm:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fm);font-size:15px;line-height:1.7;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw;background:rgba(8,8,14,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--fh);font-weight:800;font-size:1rem;color:var(--accent);letter-spacing:-.02em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-social{display:flex;gap:.8rem}
+.nav-social a{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--border);border-radius:4px;color:var(--muted);transition:all .2s;text-decoration:none}
+.nav-social a:hover{border-color:var(--accent);color:var(--accent)}
+.nav-social svg{width:15px;height:15px;fill:currentColor}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:8rem 5vw 4rem;position:relative;z-index:1;overflow:hidden}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.g1{width:700px;height:700px;background:radial-gradient(circle,rgba(124,108,250,.15) 0%,transparent 65%);top:-200px;right:-200px}
+.g2{width:500px;height:500px;background:radial-gradient(circle,rgba(250,108,159,.1) 0%,transparent 65%);bottom:-100px;left:5%}
+.g3{width:350px;height:350px;background:radial-gradient(circle,rgba(108,250,204,.08) 0%,transparent 65%);top:40%;left:40%}
+.hero-inner{max-width:820px;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent3);border:1px solid rgba(108,250,204,.25);padding:.3rem .9rem;border-radius:2px;margin-bottom:1.8rem;animation:fu .6s ease both}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite}
+.hero-name{font-family:var(--fh);font-size:clamp(3.2rem,8vw,7rem);font-weight:800;line-height:.95;letter-spacing:-.04em;animation:fu .6s .1s ease both}
+.hero-name .hl{color:var(--accent)}.hero-name .hl2{color:var(--accent2)}
+.hero-sub{font-size:1rem;color:var(--muted);margin:1.5rem 0 2.2rem;max-width:520px;animation:fu .6s .2s ease both}
+.hero-sub strong{color:var(--text);font-weight:400}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;animation:fu .6s .3s ease both}
+.btn{padding:.75rem 1.8rem;border-radius:4px;font-family:var(--fm);font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .25s;border:none;display:inline-block}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{background:#9b8dfc;transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,108,250,.3)}
+.btn-o{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* SECTIONS */
+.section{padding:6rem 5vw;position:relative;z-index:1}
+.sec-label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.sec-title{font-family:var(--fh);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:2.5rem}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,var(--border),transparent);position:relative;z-index:1}
+
+/* ABOUT */
+#about .inner{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:center}
+.about-text{color:var(--muted);line-height:1.9;margin-bottom:1.5rem}
+.about-details{display:flex;flex-direction:column;gap:.6rem;margin-top:1.5rem}
+.detail-row{display:flex;gap:1rem;align-items:baseline;font-size:.87rem}
+.detail-row .k{color:var(--accent3);min-width:90px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.detail-row .v{color:var(--text)}.detail-row a{color:var(--text);text-decoration:none;transition:color .2s}
+.detail-row a:hover{color:var(--accent)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.6rem;transition:border-color .25s,transform .25s;cursor:default}
+.stat:hover{border-color:var(--accent);transform:translateY(-4px)}
+.stat-num{font-family:var(--fh);font-size:2.4rem;font-weight:800;color:var(--accent);line-height:1}
+.stat-num.g{color:var(--accent3)}.stat-num.p{color:var(--accent2)}
+.stat-desc{color:var(--muted);font-size:.8rem;margin-top:.4rem;letter-spacing:.05em}
+
+/* SKILLS — logo grid */
+#skills{background:var(--surface)}
+.skills-intro{color:var(--muted);font-size:.95rem;margin-bottom:2.5rem;max-width:500px}
+.skills-logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:1rem}
+.skill-tile{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1.4rem .8rem;display:flex;flex-direction:column;align-items:center;gap:.7rem;
+  transition:all .28s;cursor:default}
+.skill-tile:hover{border-color:var(--accent);transform:translateY(-5px);box-shadow:0 12px 40px rgba(124,108,250,.15)}
+.skill-tile img,.skill-tile svg{width:40px;height:40px;object-fit:contain}
+.skill-tile-name{font-size:.75rem;letter-spacing:.05em;color:var(--text);text-align:center}
+.skill-tile-type{font-size:.68rem;color:var(--muted);text-align:center;margin-top:-.3rem}
+
+/* PROJECTS */
+.projects-list{display:flex;flex-direction:column;gap:2rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transition:all .3s}
+.proj-card:hover{border-color:var(--accent);box-shadow:0 20px 60px rgba(0,0,0,.5);transform:translateY(-4px)}
+.proj-card.reverse{direction:rtl}
+.proj-card.reverse > *{direction:ltr}
+.proj-preview{background:var(--surface);position:relative;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2rem}
+.proj-preview-inner{width:100%;max-width:320px;border-radius:8px;border:1px solid var(--border);overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.proj-preview-bar{background:#1a1a2e;padding:.5rem .8rem;display:flex;align-items:center;gap:.4rem}
+.proj-preview-dot{width:7px;height:7px;border-radius:50%}
+.proj-preview-body{background:#0f0f18;padding:1.2rem;font-size:.72rem;color:var(--muted);line-height:1.6}
+.proj-preview-body .line{height:8px;border-radius:3px;background:var(--border);margin-bottom:.5rem}
+.proj-preview-body .line.short{width:60%}.proj-preview-body .line.accent{background:rgba(124,108,250,.4);width:80%}
+.proj-preview-body .line.green{background:rgba(108,250,204,.3);width:70%}
+.proj-preview-body .line.pink{background:rgba(250,108,159,.3);width:50%}
+.proj-info{padding:2.2rem}
+.proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.proj-num{font-size:.75rem;color:var(--accent);letter-spacing:.1em}
+.proj-status{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:2px}
+.status-live{background:rgba(108,250,204,.15);color:var(--accent3)}
+.status-soon{background:rgba(124,108,250,.15);color:var(--accent)}
+.proj-title{font-family:var(--fh);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:.7rem}
+.proj-desc{color:var(--muted);font-size:.87rem;line-height:1.8;margin-bottom:1.4rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.tag{font-size:.72rem;letter-spacing:.07em;padding:.25rem .65rem;border-radius:3px;background:rgba(124,108,250,.1);color:var(--accent);border:1px solid rgba(124,108,250,.2)}
+.tag.g{background:rgba(108,250,204,.08);color:var(--accent3);border-color:rgba(108,250,204,.2)}
+.tag.p{background:rgba(250,108,159,.08);color:var(--accent2);border-color:rgba(250,108,159,.2)}
+.proj-link{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:color .2s;border:1px solid var(--border);padding:.4rem .9rem;border-radius:4px}
+.proj-link:hover{color:var(--accent);border-color:var(--accent)}
+.proj-link svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* EXPERIENCE */
+#experience{background:var(--surface)}
+.timeline{display:flex;flex-direction:column}
+.tl-item{display:grid;grid-template-columns:180px 1fr;gap:2rem;padding:2.5rem 0;border-bottom:1px solid var(--border)}
+.tl-item:last-child{border-bottom:none}
+.tl-period{color:var(--muted);font-size:.82rem;padding-top:.2rem}
+.tl-period .current{color:var(--accent3);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:.3rem}
+.tl-role{font-family:var(--fh);font-weight:700;font-size:1.1rem;margin-bottom:.3rem}
+.tl-company{color:var(--accent);font-size:.88rem;margin-bottom:.5rem}
+.tl-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:.15rem .6rem;border-radius:2px;margin-bottom:.8rem}
+.tl-tasks{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.tl-tasks li{color:var(--muted);font-size:.87rem;padding-left:1.2rem;position:relative}
+.tl-tasks li::before{content:'→';position:absolute;left:0;color:var(--accent3)}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.8rem;transition:all .25s}
+.edu-card:hover{border-color:var(--accent2);transform:translateY(-4px)}
+.edu-icon{font-size:1.5rem;margin-bottom:1rem}
+.edu-degree{font-family:var(--fh);font-weight:700;font-size:1rem;margin-bottom:.4rem}
+.edu-school{color:var(--accent2);font-size:.85rem;margin-bottom:.4rem}
+.edu-year{color:var(--muted);font-size:.78rem}
+
+/* CONTACT */
+#contact{text-align:center}
+.contact-sub{color:var(--muted);max-width:420px;margin:0 auto 3rem;font-size:.92rem}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:.7rem;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.8rem 1.4rem;text-decoration:none;color:var(--text);font-size:.85rem;transition:all .25s}
+.contact-item:hover{border-color:var(--accent);transform:translateY(-3px)}
+.contact-item svg{width:16px;height:16px;color:var(--accent)}
+.contact-item.ig:hover{border-color:var(--accent2)}.contact-item.ig svg{color:var(--accent2)}
+.contact-item.li:hover{border-color:var(--accent3)}.contact-item.li svg{color:var(--accent3)}
+
+footer{padding:2rem 5vw;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.78rem;position:relative;z-index:1}
+
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  .proj-card{grid-template-columns:1fr}.proj-card.reverse{direction:ltr}
+  .proj-preview{min-height:160px}
+}
+@media(max-width:768px){
+  nav{padding:1rem 1.2rem}.nav-links{display:none}
+  #hero{padding:7rem 1.2rem 3rem}.section{padding:4rem 1.2rem}
+  #about .inner{grid-template-columns:1fr;gap:2.5rem}
+  .tl-item{grid-template-columns:1fr;gap:.5rem}
+  .edu-grid{grid-template-columns:1fr}
+  .skills-logo-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Ana Cáceres</div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Proyectos</a></li>
+    <li><a href="#experience">Experiencia</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <div class="nav-social">
+    <a href="https://github.com/annet404" target="_blank" title="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/annet_hg" target="_blank" title="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/ana-c%C3%A1ceres-bba698282" target="_blank" title="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Disponible para proyectos</div>
+    <h1 class="hero-name"><span class="hl">Ana</span><br><span class="hl2">Cáceres</span></h1>
+    <p class="hero-sub"><strong>Desarrolladora Full Stack en formación</strong> — Soporte funcional Odoo · Estudiante de Ing. Sistemas UNVES · Villarrica, Paraguay.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-p">Ver proyectos</a>
+      <a href="#contact" class="btn btn-o">Contactame</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="inner">
+    <div class="reveal">
+      <p class="sec-label">// sobre mí</p>
+      <h2 class="sec-title">Donde la lógica<br>se vuelve código</h2>
+      <p class="about-text">Soy Ana, estudiante de 5to año de Ingeniería en Sistemas Informáticos. Tengo experiencia real trabajando con Odoo en soporte funcional y técnico. Estoy enfocada en desarrollo web full stack y construyo este portfolio para documentar mi crecimiento y sumar proyectos reales.</p>
+      <div class="about-details">
+        <div class="detail-row"><span class="k">Ubicación</span><span class="v">Villarrica, Guairá — Paraguay 🇵🇾</span></div>
+        <div class="detail-row"><span class="k">Email</span><a href="mailto:anna22.avalos@gmail.com" class="v">anna22.avalos@gmail.com</a></div>
+        <div class="detail-row"><span class="k">Teléfono</span><span class="v">(0976) 824-076</span></div>
+        <div class="detail-row"><span class="k">GitHub</span><a href="https://github.com/annet404" target="_blank" class="v">@annet404</a></div>
+        <div class="detail-row"><span class="k">Estado</span><span class="v" style="color:var(--accent3)">Abierta a oportunidades ✓</span></div>
+      </div>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="stat-num">5to</div><div class="stat-desc">Año en Ing. Sistemas</div></div>
+      <div class="stat"><div class="stat-num g">1+</div><div class="stat-desc">Año con Odoo ERP</div></div>
+      <div class="stat"><div class="stat-num p">9+</div><div class="stat-desc">Tecnologías en stack</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-desc">Comprometida con crecer</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="section" style="background:var(--surface)">
+  <p class="sec-label reveal">// habilidades técnicas</p>
+  <h2 class="sec-title reveal">Skills &amp; stack</h2>
+  <p class="skills-intro reveal">Las herramientas y lenguajes con los que trabajo día a día.</p>
+
+  <div class="skills-logo-grid">
+
+    <!-- Python -->
+    <div class="skill-tile reveal">
+      <svg viewBox="0 0 128 128"><linearGradient id="pyA" x1="70.252" y1="1237.476" x2="170.659" y2="1151.089" gradientUnits="userSpaceOnUse" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#5A9FD4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="pyB" x1="209.474" y1="1098.811" x2="173.62" y2="1149.537" gradientUnits="userSpaceOnUse" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFE873"/></linearGradient><path fill="url(#pyA)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z"/><path fill="url(#pyB)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z"/></svg>
+      <div class="skill-tile-name">Python</div>
+      <div class="skill-tile-type">Backend</div>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="skill-tile reveal">
+      <svg viewBox="0 0 128 128"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/></svg>
+      <div class="skill-tile-name">JavaScript</div>
+      <div class="skill-tile-type">Frontend</div>
+    </div>
+
+    <!-- HTML5 -->
+    <div class="skill-tile reveal">
+      <svg viewBox="0 0 128 128"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></svg>
+      <div class="skill-tile-name">HTML5</div>
+      <div class="skill-tile-type">Markup</div>
+    </div>
+
+    <!-- CSS3 -->
+    <div class="skill-tile reveal">
+      <svg viewBox="0 0 128 128"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.025l36.559-10.136 8.601-96.354H64.001v106.49z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.633-7.012-.331-3.711h34.649zm-.047 27.994v13.831H48.792l-.277-3.108-.631-7.012-.333-3.711h16.45z"/></svg>
+      <div class="skill-tile-name">CSS3</div>
+      <div class="skill-tile-type">Estilos</div>
+    </div>
+
+    <!-- PHP -->
+    <div class="skill-tile reveal">
+      <svg viewBox="0 0 128 128"><path fill="#6181B6" d="M64 33.039c-33.887 0-61.373 13.901-61.373 31.059S30.113 95.157 64 95.157s61.373-13.901 61.373-31.059S97.887 33.039 64 33.039zm-15.883 40.502l-2.548 1.235H35.87l2.093-10.783H25.854l-2.168 10.783H13.039l6.314-31.686h10.652l-2.018 10.031h12.109l2.018-10.031h10.661l-4.658 20.451zm41.394-5.976c-1.145 5.537-5.607 9.437-10.943 9.906l-2.9 6.109h-9.709l2.107-10.783H56.96l-1.343 6.709h-8.835l6.314-31.686h19.346c5.934 0 9.73 3.895 8.586 9.432l-.517 2.313zm30.496 0c-1.145 5.537-5.607 9.437-10.944 9.906l-2.898 6.109h-9.711l2.107-10.783H87.455l-1.343 6.709h-8.833l6.312-31.686h19.348c5.934 0 9.729 3.895 8.584 9.432l-.516 2.313z"/><path fill="#fff" d="M86.902 56.701h-6.732l-2.505 6.707h6.732c1.961 0 3.783-1.334 4.116-3.354.333-2.019-.65-3.353-1.611-3.353zm-30.496 0h-6.732l-2.507 6.707h6.732c1.961 0 3.784-1.334 4.117-3.354.332-2.019-.65-3.353-1.61-3.353z"/></svg>
+      <div class="skill-tile-name">PHP</div>
+      <div class="skill-tile-type">Backend</div>
+    </div>
+
+    <!-- PostgreSQL -->
+    <div class="skill-tile reveal">
+      <svg viewBox="0 0 128 128"><path fill="#336791" d="M93.809 98.547c.449-3.348.079-4.076-.272-4.792l-.054-.126c.582-5.375.933-11.071 1.017-16.283.036-2.218-.107-4.126-.302-5.844 3.458 1.263 6.608 1.977 9.224 2.054 4.278.129 7.606-1.147 9.624-3.693 1.755-2.225 2.375-5.24 1.791-8.731-.894-5.385-4.238-9.303-7.476-13.096-1.002-1.166-2.041-2.371-3.006-3.619 1.348-.637 2.489-1.521 3.175-2.762.828-1.508 1.108-3.498.83-5.918-.434-3.786-1.735-6.454-3.869-7.947-2.085-1.459-4.754-1.624-8.146-.491-.768.259-2.196.871-3.955 1.766-.208-.197-.425-.392-.646-.578-3.358-2.82-7.677-4.499-12.139-4.726l-1.196-.132c-5.469-.588-11.093-1.194-15.762.671-5.219 2.079-9.048 6.399-11.697 13.205-2.196 1.147-4.342 2.521-6.043 4.362-3.154 3.397-4.701 7.848-4.6 13.231.066 3.538.823 7.225 2.153 10.428.745 1.8 2.258 4.517 4.888 5.819.878.432 2.406.881 4.38.536-.12 1.109-.225 2.251-.309 3.446-.462 6.6.201 14.083 1.715 19.207.072.247.181.48.255.725-.35.557-.71 1.302-.818 2.389-.244 2.406.435 4.098 1.084 5.249 1.125 1.993 2.948 3.388 4.989 3.827 2.94.63 6.237-.296 9.107-2.542 1.748.676 4.07 1.033 7.143 1.087 2.22.039 4.312-.105 5.879-.311 1.432.607 3.013.908 4.686.756 3.135-.289 5.659-2.018 7.088-4.867.773-1.549 1.441-4.013.918-7.844zm-52.069-24.16c-1.621-.797-2.707-2.963-3.368-4.562-1.199-2.899-1.894-6.27-1.953-9.439-.089-4.77 1.226-8.685 3.815-11.504 1.288-1.387 2.875-2.488 4.544-3.389-.614 2.285-.984 4.795-1.131 7.491-.296 5.379.327 10.354.82 14.297l.011.087c.189 1.515.378 2.943.513 4.373-.863.28-1.812.967-2.553 1.761-.238-.38-.47-.736-.698-1.115zm46.956-35.047c1.875-.627 3.567-.699 4.752.134 1.16.811 1.999 2.577 2.352 5.573.208 1.815.015 3.257-.571 4.292-.554 1.009-1.505 1.726-3.016 2.224-.233.077-.483.134-.737.181.148-.907.274-1.805.345-2.66.186-2.266.048-4.286-.189-6.121a37.044 37.044 0 00-.936-3.623zm-4.601 2.046c.187.465.371.937.543 1.414.807 2.25 1.382 4.916 1.541 7.822.168 3.08-.216 6.115-.714 9.079-.204 1.21-.428 2.427-.672 3.628-1.21.04-2.529-.013-3.887-.272-1.08-2.032-2.194-3.884-3.268-5.466-2.199-3.234-4.267-5.449-5.748-6.841 1.271-2.047 2.255-4.499 2.851-7.22.161-.733.292-1.451.398-2.16 3.376.158 6.744 1.268 8.956 2.016zm-19.543-10.4c.21.023.42.044.629.068 3.823.389 7.438 1.768 10.161 3.853l.042.033c-.108.645-.222 1.32-.377 2.032-.561 2.619-1.54 4.896-2.74 6.653-.636.919-1.31 1.661-1.993 2.213-4.312-4.254-9.047-6.553-13.09-7.628.016-.047.029-.094.048-.141 2.218-5.617 5.255-7.655 7.32-7.083zM50.13 37.78c3.969-1.582 9.08-1.09 14.343-.526 2.195.579 10.021 3.017 15.977 10.146-.176.116-.356.218-.517.349-3.255 2.671-5.163 6.673-5.666 11.876-1.484-1.007-3.179-1.869-5.042-2.433-4.437-1.353-9.218-.894-13.051 1.254-.427.237-.832.501-1.234.769-.394-3.775-1.028-8.549-1.318-13.748-.183-3.316.191-5.926 1.13-8.068l.013-.029c.455-.879 1.365-1.617.365.41zm-6.458 9.637c-.073 3.094.117 6.259.419 9.12a31.13 31.13 0 00-.982.645c-.104-.884-.212-1.773-.322-2.668-.399-3.175-.789-6.167-.649-9.15.211.595.401 1.224.626 1.844l.908.209zm40.016 43.5c.253 1.931.279 3.683.08 5.095-.249 1.739-2.005 3.756-3.948 4.601-2.498 1.085-5.343.856-8.099-.645.44-2.125.622-4.695.543-7.607l-.009-.327c.851.162 1.676.288 2.457.361 2.703.252 5.297.028 7.639-.661l1.337-.817zm-10.451 9.839c2.899 1.669 5.901 1.941 8.568.793 2.512-1.091 4.604-3.568 4.962-6.011.255-1.787.195-3.87-.179-6.135 1.023-.546 1.946-1.248 2.754-2.09.241 4.875-.059 10.563-.619 15.633-.188 1.725-1.405 3.441-3.001 4.573-1.741 1.225-3.797 1.597-5.643.914-1.501-.555-2.769-1.77-3.617-3.482-.344-.697-.628-1.56-.806-2.5l-.419-1.695zm11.479-38.44c1.348 2.022 2.643 4.374 3.784 7.13-2.073.021-4.463-.396-6.923-1.436.386-1.889.726-3.858.945-5.894.065-.623.12-1.252.17-1.881.784.592 1.429 1.329 2.024 2.081zm-1.543 8.649c2.82 1.297 5.682 1.818 8.197 1.705.217.566.438 1.163.627 1.818.601 2.076.729 4.225.602 6.238-.217.023-.437.054-.658.066-1.965.112-4.217-.277-6.628-1.152.096-.592.189-1.181.278-1.766.497-3.236.858-6.439.963-9.541l-.029.001c-.447.257-.897.449-1.352.631zm-4.396-2.263c-1.697-2.406-3.542-4.414-5.177-5.889-2.067-1.853-3.781-2.875-4.698-3.264 4.154-2.543 9.622-2.886 14.361-.771.152.065.299.141.449.211-.07 3.146-.442 6.423-.969 9.634-.031.189-.066.376-.097.564-1.381-.216-2.685-.306-3.869-.485zm-20.344-3.449c4.286-2.625 10.149-2.922 14.862-.755.25.111.893.529 1.931 1.368-4.069.547-7.547 2.196-10.219 4.818a21.148 21.148 0 00-2.004 2.367c-.829-.694-1.617-1.355-2.405-1.994-.993-.802-1.976-1.558-2.946-2.261.221-.54.491-1.073.781-1.543zm-7.396 4.434c1.121-.809 2.363-1.58 3.655-2.274.975.697 1.978 1.461 2.976 2.267.834.674 1.682 1.383 2.555 2.115a25.285 25.285 0 00-2.189 4.657c-.236.726-.425 1.476-.579 2.236-.99-.435-1.987-.796-2.975-1.058-1.649-.438-3.255-.614-4.741-.454-.229-2.59.188-5.188 1.298-7.489zm-3.437 9.553c1.271-.275 2.755-.171 4.302.258.94.256 1.897.621 2.855 1.07-.271 2.447-.249 4.983.071 7.546.037.3.076.597.121.889-2.358 1.527-4.681 2.116-6.574 1.708-1.449-.31-2.706-1.267-3.521-2.718-.553-.98-1.047-2.295-.878-4.022.156-1.545.701-2.655 1.408-3.432.712-.783 1.404-1.091 2.216-1.299zm.539 13.079c2.16.465 4.738-.166 7.387-1.827.346 1.688.877 3.188 1.605 4.414.803 1.358 1.865 2.368 3.085 2.982-3.04 3.418-7.196 5.12-10.205 4.375-1.565-.392-2.891-1.455-3.735-2.978-.555-1.024-1.038-2.565-.82-4.777.064-.67.214-1.153.378-1.491.746.479 1.551.898 2.305 1.302zm10.23 6.944c3.104.12 6.875-.291 9.999-1.014l1.119-.294c.186 2.694.039 5.033-.442 6.938-.457 1.812-1.226 3.115-2.169 3.775-3.077 2.131-6.191 1.753-8.485.899.077-3.392-.032-6.895-.022-10.304z"/></svg>
+      <div class="skill-tile-name">PostgreSQL</div>
+      <div class="skill-tile-type">Base de datos</div>
+    </div>
+
+    <!-- MySQL -->
+    <div class="skill-tile reveal">
+      <svg viewBox="0 0 128 128"><path fill="#00618A" d="M2 75.986V52.02h4.442v9.624h9.684V52.02h4.436v23.966H16.13V65.9H6.442v10.086H2zm19.034 0V52.02h4.872l10.072 16.01V52.02h4.17v23.966h-4.73l-10.214-16.22v16.22h-4.17zm21.592 0V52.02h13.12v4.248H47.04v5.376h8.238v4.248H47.04v5.834h9.066v4.26H42.626zm14.828 0V52.02h4.436v19.706h8.88v4.26H57.454zm16.378 0V52.02h4.874l10.068 16.01V52.02h4.17v23.966H91.81L81.596 59.746v16.24h-4.164zm21.506 0V52.02h13.12v4.248H99.77v5.376h8.24v4.248h-8.24v5.834h9.07v4.26H95.338z"/><path fill="#E48E00" d="M2 88.014v-4.26h124v4.26H2z"/><path fill="#00618A" d="M65.93 107.572V95.124H58.48v-4.26h18.882v4.26H69.91v12.448H65.93zm19.094 0l-7.278-16.708h4.46l4.978 11.52 4.854-11.52H96.5l-7.278 16.708H85.024zm-57.602 0V90.864h4.436v16.708h-4.436zm7.858 0V90.864h5.634l3.378 11.4 3.268-11.4H73.1v16.708h-3.83V95.124l-3.888 12.448h-3.51l-3.866-12.448v12.448h-3.826zm36.4 0V90.864h4.436v16.708H71.68z"/></svg>
+      <div class="skill-tile-name">MySQL</div>
+      <div class="skill-tile-type">Base de datos</div>
+    </div>
+
+    <!-- Odoo -->
+    <div class="skill-tile reveal">
+      <svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="60" fill="#714B67"/><text x="64" y="80" text-anchor="middle" fill="white" font-size="38" font-family="Arial" font-weight="bold">Oo</text></svg>
+      <div class="skill-tile-name">Odoo ERP</div>
+      <div class="skill-tile-type">Soporte funcional</div>
+    </div>
+
+    <!-- Git -->
+    <div class="skill-tile reveal">
+      <svg viewBox="0 0 128 128"><path fill="#F34F29" d="M124.742 58.378L69.625 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.685 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.462 6.607 2.293 9.993L87.42 55.529c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 01-13.683 0 9.677 9.677 0 01-2.105-10.521L68.578 47.933l-.002 34.341a9.708 9.708 0 012.559 1.828c3.778 3.777 3.778 9.898 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.784-3.778-9.905 0-13.683a9.65 9.65 0 013.167-2.11V47.333a9.581 9.581 0 01-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L41.056 20.333 3.264 58.123a8.133 8.133 0 000 11.5l55.117 55.114c3.172 3.174 8.32 3.174 11.497 0l54.864-54.858a8.132 8.132 0 000-11.501z"/></svg>
+      <div class="skill-tile-name">Git / GitHub</div>
+      <div class="skill-tile-type">Control de versiones</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <p class="sec-label reveal">// proyectos</p>
+  <h2 class="sec-title reveal">Código en acción</h2>
+  <div class="projects-list">
+
+    <!-- Proyecto 1 -->
+    <div class="proj-card reveal">
+      <div class="proj-preview">
+        <div class="proj-preview-inner">
+          <div class="proj-preview-bar">
+            <div class="proj-preview-dot" style="background:#ff5f57"></div>
+            <div class="proj-preview-dot" style="background:#febc2e"></div>
+            <div class="proj-preview-dot" style="background:#28c840"></div>
+          </div>
+          <div class="proj-preview-body">
+            <div style="color:var(--accent3);margin-bottom:.6rem;font-size:.8rem">✓ Lista de Tareas</div>
+            <div class="line accent"></div>
+            <div class="line short"></div>
+            <div style="display:flex;gap:.4rem;margin:.4rem 0"><div style="width:60px;height:22px;background:rgba(108,250,204,.2);border-radius:3px;border:1px solid rgba(108,250,204,.3)"></div><div style="flex:1;height:22px;background:var(--border);border-radius:3px"></div></div>
+            <div class="line"></div>
+            <div class="line green"></div>
+            <div class="line short"></div>
+            <div class="line accent"></div>
+            <div class="line green"></div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-header">
+          <span class="proj-num">// 001</span>
+          <span class="proj-status status-live">Disponible</span>
+        </div>
+        <div class="proj-title">Lista de Tareas</div>
+        <div class="proj-desc">App web para gestionar tareas: agregar, completar y eliminar. Datos guardados en localStorage. Proyecto de iniciación con DOM y JS puro, con filtros por estado y estadísticas en tiempo real.</div>
+        <div class="proj-tags">
+          <span class="tag p">HTML5</span><span class="tag">CSS3</span><span class="tag g">JavaScript</span>
+        </div>
+        <a href="https://github.com/annet404" target="_blank" class="proj-link">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          Ver en GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- Proyecto 2 -->
+    <div class="proj-card reverse reveal">
+      <div class="proj-info">
+        <div class="proj-header">
+          <span class="proj-num">// 002</span>
+          <span class="proj-status status-live">Disponible</span>
+        </div>
+        <div class="proj-title">Control de Gastos</div>
+        <div class="proj-desc">Calculadora web para registrar ingresos y egresos en guaraníes, ver balance en tiempo real y listar movimientos por categoría. Construida con HTML, CSS y JavaScript vanilla.</div>
+        <div class="proj-tags">
+          <span class="tag p">HTML5</span><span class="tag">CSS3</span><span class="tag g">JavaScript</span>
+        </div>
+        <a href="https://github.com/annet404" target="_blank" class="proj-link">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          Ver en GitHub
+        </a>
+      </div>
+      <div class="proj-preview">
+        <div class="proj-preview-inner">
+          <div class="proj-preview-bar">
+            <div class="proj-preview-dot" style="background:#ff5f57"></div>
+            <div class="proj-preview-dot" style="background:#febc2e"></div>
+            <div class="proj-preview-dot" style="background:#28c840"></div>
+          </div>
+          <div class="proj-preview-body">
+            <div style="text-align:center;color:var(--accent3);font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin:.3rem 0">₲ 1.250.000</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.6rem 0">
+              <div style="background:rgba(108,250,204,.1);border-radius:4px;padding:.3rem;text-align:center;font-size:.65rem;color:var(--accent3)">+ Ingresos</div>
+              <div style="background:rgba(250,108,159,.1);border-radius:4px;padding:.3rem;text-align:center;font-size:.65rem;color:var(--accent2)">− Egresos</div>
+            </div>
+            <div class="line"></div>
+            <div class="line pink"></div>
+            <div class="line short"></div>
+            <div class="line green"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proyecto 3 placeholder -->
+    <div class="proj-card reveal" style="opacity:.6">
+      <div class="proj-preview" style="min-height:160px">
+        <div style="text-align:center;color:var(--muted);font-size:2rem">🚧</div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-header">
+          <span class="proj-num">// 003</span>
+          <span class="proj-status status-soon">Próximamente</span>
+        </div>
+        <div class="proj-title">Tu próximo proyecto</div>
+        <div class="proj-desc">Este espacio es tuyo. Cada nuevo proyecto que construyas va acá. El portfolio crece con vos. 🌱</div>
+        <div class="proj-tags"><span class="tag">?</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section" style="background:var(--surface)">
+  <p class="sec-label reveal">// experiencia</p>
+  <h2 class="sec-title reveal">Trayectoria</h2>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-period">~1 año<span class="current">● Completado</span></div>
+      <div>
+        <div class="tl-role">Soporte Funcional y Técnico — Odoo ERP</div>
+        <div class="tl-company">SATI · Rapidsoft</div>
+        <div class="tl-badge">🏠 90% Home Office · 10% Presencial con clientes</div>
+        <ul class="tl-tasks">
+          <li>Configuración y soporte de módulos Odoo (ventas, inventario, contabilidad)</li>
+          <li>Relevamiento de requerimientos con clientes finales</li>
+          <li>Resolución de incidencias funcionales en entornos productivos</li>
+          <li>Capacitación a usuarios sobre el sistema ERP</li>
+          <li>Coordinación remota en equipo de soporte técnico</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education" class="section">
+  <p class="sec-label reveal">// educación</p>
+  <h2 class="sec-title reveal">Formación académica</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">Ingeniería en Sistemas Informáticos</div>
+      <div class="edu-school">Universidad Nacional de Villarrica del Espíritu Santo</div>
+      <div class="edu-year">5to año en curso · Estudiante actual</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">📜</div>
+      <div class="edu-degree">Bachiller Técnico en Ciencias Ambientales</div>
+      <div class="edu-school">Centro Educativo Mbaracayú · Villa Ygatimi, Canindeyú</div>
+      <div class="edu-year">Promoción 2020 · Énfasis en Hotelería y Turismo</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <p class="sec-label reveal">// contacto</p>
+  <h2 class="sec-title reveal">¿Trabajamos juntos?</h2>
+  <p class="contact-sub reveal">Estoy disponible para proyectos, prácticas o simplemente para conectar con otros devs. ¡Escribime!</p>
+  <div class="contact-links reveal">
+    <a href="mailto:anna22.avalos@gmail.com" class="contact-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      anna22.avalos@gmail.com
+    </a>
+    <a href="https://github.com/annet404" target="_blank" class="contact-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      @annet404
+    </a>
+    <a href="https://www.instagram.com/annet_hg" target="_blank" class="contact-item ig">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @annet_hg
+    </a>
+    <a href="https://www.linkedin.com/in/ana-c%C3%A1ceres-bba698282" target="_blank" class="contact-item li">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Ana Cáceres — Hecho con 💜 en Paraguay</span>
+  <span style="color:var(--accent);font-size:.7rem">annet404</span>
+</footer>
+
+<script>
+const els=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.1});
+els.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
